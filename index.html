@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bloomboard — Task Board</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">☆</span>
+      <h1>Daffy's taskboard</h1>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="btn-secondary" id="addColumnBtn">+ New category</button>
+      <button class="btn-new" id="openModalBtn">+ New task</button>
+    </div>
+  </header>
+
+  <main class="board" id="board"></main>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <h3 id="modalTitle">New task</h3>
+
+      <form id="taskForm">
+        <label>Title</label>
+        <input id="titleInput" type="text" placeholder="Name the task" maxlength="80" required>
+        <span class="field-error" id="titleError"></span>
+
+        <label>Description</label>
+        <textarea id="descInput" rows="3" placeholder="Add a few details"></textarea>
+
+        <div class="field-row">
+          <div class="field-half">
+            <label>Priority</label>
+            <select id="priorityInput">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+
+          <div class="field-half">
+            <label>Due date</label>
+            <input id="dueInput" type="date">
+          </div>
+        </div>
+
+        <label>Category</label>
+        <select id="columnInput"></select>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-text" id="deleteBtn">Delete task</button>
+
+          <div class="modal-actions-right">
+            <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+            <button type="submit" class="btn-primary" id="saveBtn">Add task</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="columnModalOverlay">
+    <div class="modal modal-small">
+      <h3>New category</h3>
+
+      <form id="columnForm">
+        <label>Category name</label>
+        <input id="columnNameInput" type="text" placeholder="e.g. In review" maxlength="30" required>
+        <span class="field-error" id="columnNameError"></span>
+
+        <div class="modal-actions">
+          <span></span>
+
+          <div class="modal-actions-right">
+            <button type="button" class="btn-secondary" id="columnCancelBtn">Cancel</button>
+            <button type="submit" class="btn-primary">Add category</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
