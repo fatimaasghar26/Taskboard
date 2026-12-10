@@ -2,6 +2,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const uid = () => 'id-' + Math.random().toString(36).slice(2, 10);
+  const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const today = () => new Date().toISOString().slice(0, 10);
 
   let columns = [
@@ -57,7 +58,7 @@
 
   function render() {
     $('columnInput').innerHTML = columns
-      .map(c => `<option value="${c.id}">${c.name}</option>`)
+      .map(c => `<option value="${c.id}">${esc(c.name)}</option>`)
       .join('');
 
     board.innerHTML = columns.map(column => {
@@ -67,7 +68,7 @@
         <section class="column" data-id="${column.id}">
           <div class="column-head" draggable="true">
             <div class="column-head-left">
-              <h2>${column.name}</h2>
+              <h2>${esc(column.name)}</h2>
               <span class="count">${items.length}</span>
             </div>
             <button class="column-delete">&times;</button>
@@ -96,11 +97,11 @@
     return `
       <div class="task-card" draggable="true" data-id="${task.id}">
         <div class="task-card-top">
-          <p class="task-title">${task.title}</p>
+          <p class="task-title">${esc(task.title)}</p>
           <button class="delete-x">&times;</button>
         </div>
 
-        ${task.description ? `<p class="task-desc">${task.description}</p>` : ''}
+        ${task.description ? `<p class="task-desc">${esc(task.description)}</p>` : ''}
 
         <div class="task-meta">
           <span class="priority-pill priority-${task.priority}">
